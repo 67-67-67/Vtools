@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>vTools – KI-Chatbots für Online-Shops</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="vTools: KI-Chatbots, die Ihren Online-Shop messbar entlasten. Weniger Tickets, mehr Conversion, 24/7 verfügbar."
+    />
+    <style>
+      :root {
+        --bg: #050816;
+        --bg-soft: #0b1020;
+        --bg-soft-alt: #0f172a;
+        --card: #111827;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.12);
+        --accent-strong: #0ea5e9;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --border: #1f2937;
+        --danger: #f97373;
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --radius-pill: 999px;
+        --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
+        --shadow-pill: 0 10px 30px rgba(15, 23, 42, 0.8);
+        --max-width: 1120px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+          "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top, #1f2937 0, #020617 40%, #000 100%);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      /* Header */
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(16px);
+        background: linear-gradient(
+          to bottom,
+          rgba(15, 23, 42, 0.92),
+          rgba(15, 23, 42, 0.7),
+          transparent
+        );
+        border-bottom: 1px solid rgba(30, 64, 175, 0.4);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 0;
+        gap: 1rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 14px;
+        background: radial-gradient(circle at 30% 20%, #22d3ee, #0ea5e9 40%, #1d4ed8 100%);
+        box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.6), 0 12px 25px rgba(15, 23, 42, 0.9);
+        position: relative;
+      }
+
+      .brand-mark::after {
+        content: "";
+        position: absolute;
+        inset: 7px;
+        border-radius: 12px;
+        border: 1px solid rgba(15, 23, 42, 0.7);
+        box-shadow: inset 0 0 0 1px rgba(248, 250, 252, 0.12);
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .brand-name {
+        font-weight: 650;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+      }
+
+      .brand-tagline {
+        font-size: 0.68rem;
+        color: var(--muted);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+      }
+
+      .nav-link {
+        font-size: 0.85rem;
+        color: var(--muted);
+        transition: color 0.16s ease, transform 0.16s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--text);
+        transform: translateY(-1px);
+      }
+
+      .btn {
+        border-radius: var(--radius-pill);
+        border: 1px solid transparent;
+        font-size: 0.85rem;
+        font-weight: 550;
+        padding: 0.6rem 1.3rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        cursor: pointer;
+        background: none;
+        color: var(--text);
+        transition: all 0.18s ease;
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: linear-gradient(to right, #22d3ee, #0ea5e9, #3b82f6);
+        border-color: rgba(191, 219, 254, 0.85);
+        color: #020617;
+        box-shadow: var(--shadow-pill);
+      }
+
+      .btn-primary:hover {
+        filter: brightness(1.04);
+        transform: translateY(-1px) translateZ(0);
+      }
+
+      .btn-ghost {
+        border-color: rgba(148, 163, 184, 0.35);
+        background: rgba(15, 23, 42, 0.7);
+        color: var(--text);
+      }
+
+      .btn-ghost:hover {
+        border-color: rgba(148, 163, 184, 0.8);
+        background: rgba(15, 23, 42, 0.95);
+      }
+
+      .meta-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.2rem 0.6rem 0.2rem 0.3rem;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        border: 1px solid rgba(56, 189, 248, 0.5);
+        background: radial-gradient(circle at left, rgba(56, 189, 248, 0.3), transparent 60%);
+        color: var(--accent-strong);
+      }
+
+      .meta-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 20%, #22d3ee, #0ea5e9 55%, #1d4ed8 100%);
+        box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.9), 0 0 12px rgba(56, 189, 248, 0.9);
+      }
+
+      /* Hero */
+
+      .hero {
+        padding: 2.8rem 0 2.8rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .hero-eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 0.6rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.3rem, 3vw + 1rem, 3.1rem);
+        line-height: 1.1;
+        margin: 0 0 0.9rem;
+      }
+
+      .hero-title span {
+        background: linear-gradient(to right, #22d3ee, #0ea5e9, #a855f7);
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      .hero-sub {
+        color: var(--muted);
+        font-size: 0.99rem;
+        max-width: 32rem;
+        margin-bottom: 1.4rem;
+      }
+
+      .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        align-items: center;
+        margin-bottom: 1.2rem;
+      }
+
+      .hero-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .hero-meta-pill {
+        padding: 0.2rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        background: rgba(15, 23, 42, 0.75);
+      }
+
+      .hero-highlight {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .hero-highlight::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.35);
+      }
+
+      .hero-card {
+        border-radius: 24px;
+        background: radial-gradient(circle at top, #0b1120, #020617 55%, #000 100%);
+        border: 1px solid rgba(30, 64, 175, 0.7);
+        box-shadow: var(--shadow-soft);
+        padding: 1.3rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-card-headline {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero-card-title {
+        font-size: 0.95rem;
+        font-weight: 520;
+      }
+
+      .hero-card-chip {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        background: rgba(15, 23, 42, 0.9);
+        color: var(--muted);
+      }
+
+      .hero-card-body {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-bottom: 0.9rem;
+      }
+
+      .hero-card-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .metric {
+        padding: 0.55rem 0.7rem;
+        border-radius: var(--radius-md);
+        background: linear-gradient(
+          135deg,
+          rgba(15, 23, 42, 0.95),
+          rgba(15, 23, 42, 0.8),
+          rgba(30, 64, 175, 0.55)
+        );
+        border: 1px solid rgba(30, 64, 175, 0.8);
+      }
+
+      .metric-label {
+        font-size: 0.7rem;
+        color: var(--muted);
+        margin-bottom: 0.2rem;
+      }
+
+      .metric-value {
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+
+      .metric-tag {
+        font-size: 0.7rem;
+        color: #a5b4fc;
+      }
+
+      .hero-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .hero-card-avatars {
+        display: flex;
+      }
+
+      .hero-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.3);
+      }
+
+      /* Social proof */
+
+      .section {
+        padding: 2.4rem 0;
+      }
+
+      .section-alt {
+        background: radial-gradient(circle at top, #020617, #020617 40%, #000 100%);
+      }
+
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .section-title {
+        font-size: 1.35rem;
+        font-weight: 580;
+      }
+
+      .section-sub {
+        font-size: 0.85rem;
+        color: var(--muted);
+        max-width: 24rem;
+      }
+
+      .badge-soft {
+        font-size: 0.75rem;
+        padding: 0.18rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        color: var(--muted);
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      .social-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .quote-card {
+        background: rgba(15, 23, 42, 0.9);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(30, 64, 175, 0.7);
+        padding: 1rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .quote-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at top left,
+          rgba(56, 189, 248, 0.2),
+          transparent 55%
+        );
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .quote-text {
+        font-size: 0.86rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .quote-author {
+        margin-top: 0.8rem;
+        font-size: 0.78rem;
+        color: var(--muted);
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Cards & grids */
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        background: rgba(15, 23, 42, 0.9);
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(31, 41, 55, 0.9);
+        padding: 0.9rem;
+        font-size: 0.86rem;
+      }
+
+      .card-ghost {
+        background: rgba(15, 23, 42, 0.6);
+      }
+
+      .card-title {
+        font-size: 0.9rem;
+        font-weight: 560;
+        margin-bottom: 0.25rem;
+      }
+
+      .card-sub {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .list {
+        margin: 0.55rem 0 0;
+        padding-left: 1.1rem;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .list li + li {
+        margin-top: 0.22rem;
+      }
+
+      /* Process section */
+
+      .process-step {
+        position: relative;
+        padding-left: 1.6rem;
+      }
+
+      .process-step-number {
+        position: absolute;
+        left: 0;
+        top: 0.08rem;
+        width: 1.15rem;
+        height: 1.15rem;
+        border-radius: 999px;
+        border: 1px solid rgba(56, 189, 248, 0.9);
+        font-size: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent-strong);
+      }
+
+      /* Tech */
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.4rem;
+      }
+
+      .pill {
+        font-size: 0.74rem;
+        padding: 0.2rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        color: var(--muted);
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      /* FAQ */
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .faq-item {
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(31, 41, 55, 1);
+        background: rgba(15, 23, 42, 0.9);
+        padding: 0.7rem 0.8rem;
+        cursor: pointer;
+      }
+
+      .faq-question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.86rem;
+      }
+
+      .faq-toggle {
+        font-size: 1rem;
+        color: var(--muted);
+      }
+
+      .faq-answer {
+        margin-top: 0.35rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+        display: none;
+      }
+
+      .faq-item.open .faq-answer {
+        display: block;
+      }
+
+      /* Contact */
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 1.4rem;
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .field-label {
+        font-size: 0.76rem;
+        color: var(--muted);
+        margin-bottom: 0.18rem;
+      }
+
+      .field {
+        width: 100%;
+        padding: 0.55rem 0.7rem;
+        border-radius: 10px;
+        border: 1px solid rgba(31, 41, 55, 1);
+        background: rgba(15, 23, 42, 0.95);
+        color: var(--text);
+        font-size: 0.82rem;
+      }
+
+      .field::placeholder {
+        color: #6b7280;
+      }
+
+      textarea.field {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .helper {
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+
+      /* Footer */
+
+      footer {
+        border-top: 1px solid rgba(31, 41, 55, 1);
+        background: #020617;
+        padding: 1.2rem 0 1.2rem;
+        margin-top: 1.5rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: var(--muted);
+      }
+
+      .footer-links a:hover {
+        color: var(--text);
+      }
+
+      /* Cookie banner */
+
+      .cookie-banner {
+        position: fixed;
+        bottom: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 480px;
+        width: calc(100% - 2rem);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(31, 41, 55, 1);
+        background: rgba(15, 23, 42, 0.96);
+        box-shadow: var(--shadow-soft);
+        padding: 0.85rem 0.9rem;
+        display: flex;
+        gap: 0.7rem;
+        align-items: flex-start;
+        font-size: 0.8rem;
+        color: var(--muted);
+        z-index: 30;
+      }
+
+      .cookie-banner button {
+        margin-left: auto;
+      }
+
+      .cookie-hidden {
+        display: none !important;
+      }
+
+      /* Chat widget (Demo) */
+
+      .chat-button {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 50;
+        border-radius: 999px;
+        padding: 0.65rem 1rem;
+        border: 1px solid rgba(56, 189, 248, 0.7);
+        background: radial-gradient(circle at 20% 0, #22d3ee, #0ea5e9, #1d4ed8);
+        color: #020617;
+        font-size: 0.85rem;
+        font-weight: 560;
+        display: inline-flex;
+        gap: 0.4rem;
+        align-items: center;
+        box-shadow: var(--shadow-pill);
+        cursor: pointer;
+      }
+
+      .chat-button span {
+        font-size: 1.1rem;
+      }
+
+      .chat-window {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 4.1rem;
+        width: 320px;
+        max-width: calc(100% - 2.5rem);
+        border-radius: 18px;
+        border: 1px solid rgba(31, 41, 55, 1);
+        background: rgba(15, 23, 42, 0.98);
+        box-shadow: var(--shadow-soft);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 50;
+      }
+
+      .chat-window-header {
+        padding: 0.75rem 0.85rem;
+        border-bottom: 1px solid rgba(31, 41, 55, 1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .chat-title {
+        font-size: 0.9rem;
+      }
+
+      .chat-sub {
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
+
+      .chat-close {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 1.1rem;
+        cursor: pointer;
+      }
+
+      .chat-body {
+        padding: 0.7rem 0.85rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        max-height: 260px;
+        overflow-y: auto;
+        font-size: 0.8rem;
+      }
+
+      .chat-message {
+        padding: 0.45rem 0.6rem;
+        border-radius: 12px;
+        max-width: 90%;
+      }
+
+      .chat-message.user {
+        margin-left: auto;
+        background: rgba(56, 189, 248, 0.12);
+        border: 1px solid rgba(56, 189, 248, 0.6);
+      }
+
+      .chat-message.bot {
+        margin-right: auto;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(31, 41, 55, 1);
+      }
+
+      .chat-footer {
+        padding: 0.6rem 0.7rem;
+        border-top: 1px solid rgba(31, 41, 55, 1);
+        display: flex;
+        gap: 0.35rem;
+      }
+
+      .chat-input {
+        flex: 1;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 1);
+        background: rgba(15, 23, 42, 0.97);
+        padding: 0.4rem 0.65rem;
+        font-size: 0.8rem;
+        color: var(--text);
+      }
+
+      .chat-input::placeholder {
+        color: #6b7280;
+      }
+
+      .chat-send {
+        border-radius: 999px;
+        border: none;
+        padding: 0.3rem 0.7rem;
+        font-size: 0.8rem;
+        background: linear-gradient(to right, #22d3ee, #0ea5e9);
+        color: #020617;
+        cursor: pointer;
+      }
+
+      .chat-helper {
+        font-size: 0.7rem;
+        color: var(--muted);
+        padding: 0.1rem 0.85rem 0.6rem;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hero {
+          padding-top: 2rem;
+        }
+
+        nav {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .social-grid,
+        .grid-3,
+        .grid-2,
+        .contact-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .cookie-banner {
+          bottom: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-inner">
+          <div class="brand">
+            <div class="brand-mark"></div>
+            <div class="brand-text">
+              <div class="brand-name">vTools</div>
+              <div class="brand-tagline">AI Chatbots for E-Commerce</div>
+            </div>
+          </div>
+          <nav>
+            <a href="#features" class="nav-link">Warum vTools?</a>
+            <a href="#process" class="nav-link">Prozess</a>
+            <a href="#tech" class="nav-link">Tech &amp; Sicherheit</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+            <a href="#contact" class="nav-link">Kontakt</a>
+            <button class="btn btn-ghost" onclick="scrollToContact()">Demo anfragen</button>
+            <button class="btn btn-primary" onclick="scrollToChat()">Jetzt testen</button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-eyebrow">E-Commerce &amp; D2C</div>
+            <h1 class="hero-title">
+              KI-Chatbots, die Ihren Online-Shop
+              <span>messbar entlasten.</span>
+            </h1>
+            <p class="hero-sub">
+              Maßgeschneiderte Antworten, 24/7 verfügbar – schnellere Bestellungen,
+              weniger Tickets, schneller ROI.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn btn-primary" onclick="scrollToContact()">
+                Demo anfragen
+              </button>
+              <button class="btn btn-ghost" onclick="scrollToChat()">
+                Jetzt testen
+              </button>
+            </div>
+            <div class="hero-meta">
+              <div class="hero-meta-pill">Integration in wenigen Tagen</div>
+              <div class="hero-highlight">DSGVO-konform, Hosting in der EU</div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="hero-card">
+              <div class="hero-card-headline">
+                <div>
+                  <div class="hero-card-title">Live-Widget in Ihrem Shop</div>
+                  <div class="hero-card-body">
+                    vTools lernt aus Ihren Produktdaten, FAQs und Richtlinien – und
+                    beantwortet Kundenfragen in Ihrem Ton.
+                  </div>
+                </div>
+                <div class="meta-badge">
+                  <span class="meta-dot"></span>
+                  <span>Chat aktiv</span>
+                </div>
+              </div>
+
+              <div class="hero-card-metrics">
+                <div class="metric">
+                  <div class="metric-label">Antwortzeiten</div>
+                  <div class="metric-value">-50&nbsp;%</div>
+                  <div class="metric-tag">im First-Level-Support</div>
+                </div>
+                <div class="metric">
+                  <div class="metric-label">Conversion</div>
+                  <div class="metric-value">+18&nbsp;%</div>
+                  <div class="metric-tag">durch bessere Beratung</div>
+                </div>
+              </div>
+
+              <div class="hero-card-footer">
+                <div>
+                  <div class="hero-highlight">
+                    <span></span> Pilotkunden bereits produktiv
+                  </div>
+                  <div style="font-size: 0.7rem; color: var(--muted); margin-top: 0.25rem">
+                    Ideal für wachsende D2C-Brands &amp; Online-Shops.
+                  </div>
+                </div>
+                <div class="hero-card-avatars">
+                  <div
+                    style="
+                      width: 26px;
+                      height: 26px;
+                      border-radius: 999px;
+                      background: linear-gradient(
+                        to bottom right,
+                        #22d3ee,
+                        #0ea5e9,
+                        #a855f7
+                      );
+                      border: 2px solid #020617;
+                    "
+                  ></div>
+                  <div
+                    style="
+                      width: 26px;
+                      height: 26px;
+                      border-radius: 999px;
+                      background: linear-gradient(to bottom right, #ecfeff, #e5e7eb);
+                      border: 2px solid #020617;
+                      margin-left: -10px;
+                    "
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Social proof -->
+      <section class="section section-alt" id="social">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <div class="section-title">Vertrauen von Teams in E-Commerce &amp; D2C</div>
+              <p class="section-sub">
+                vTools wird für Shops entwickelt, die Support und Verkauf gleichzeitig
+                skalieren wollen – ohne die Kosten zu sprengen.
+              </p>
+            </div>
+            <div class="badge-soft">Pilotprojekte in Aufbau</div>
+          </div>
+
+          <div class="social-grid">
+            <article class="quote-card">
+              <div class="quote-text">
+                „Antwortzeiten halbiert, Conversion deutlich besser. Unsere Kunden
+                bekommen nun auch abends und am Wochenende sinnvolle Antworten.“
+              </div>
+              <div class="quote-author">Leitung E-Commerce, D2C-Brand (Pilot)</div>
+            </article>
+            <article class="quote-card">
+              <div class="quote-text">
+                „Integration in 2 Tagen, Supportaufkommen gesenkt. vTools ergänzt unser
+                Team genau da, wo das Volumen am größten ist.“
+              </div>
+              <div class="quote-author">Head of Customer Service, Online-Shop</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <h2 class="section-title">Warum vTools?</h2>
+              <p class="section-sub">
+                Fokussiert auf messbare Entlastung im Alltag: weniger Tickets,
+                zufriedenere Kunden, stabilere Conversion.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-title">
+                Intelligente, maßgeschneiderte Antworten auf Kundenfragen
+              </div>
+              <p class="card-sub">
+                vTools lernt aus Produktdaten, FAQs, Richtlinien und Tonalität – für
+                Antworten, die zu Ihrer Marke passen.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-title">24/7 verfügbar, günstiger als klassischer Support</div>
+              <p class="card-sub">
+                Rund um die Uhr im Einsatz, ohne Schichtplanung. Ideal für Peaks, Launches
+                und Kampagnen.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-title">Einfache Integration in bestehende Shop-Stacks</div>
+              <p class="card-sub">
+                Widget, API oder iFrame – vTools fügt sich in gängige E-Commerce-Stacks
+                ein, ohne Ihr Setup zu sprengen.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-title">Mehr Conversion, weniger Tickets</div>
+              <p class="card-sub">
+                Käuferfragen werden direkt beantwortet, Retourenrisiken reduziert – und
+                Supportteams gezielt entlastet.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-title">DSGVO-konformer Betrieb</div>
+              <p class="card-sub">
+                Klar definierte Datenflüsse, Löschkonzepte und Verarbeitung nur innerhalb
+                der vereinbarten Zwecke.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-title">Mehrsprachig – inklusive Analytics</div>
+              <p class="card-sub">
+                Mehrsprachige Chats, Auswertungen zu Themen, Peaks und Engpässen – für
+                datengetriebene Optimierung.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section class="section section-alt" id="process">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <h2 class="section-title">So funktioniert’s</h2>
+              <p class="section-sub">
+                Klare Schritte vom Erstgespräch bis zum Live-Gang im Shop. Ziel: in
+                wenigen Tagen belastbare Ergebnisse sehen.
+              </p>
+            </div>
+            <div class="badge-soft">Pilot- &amp; Roll-out-Modelle möglich</div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card card-ghost process-step">
+              <div class="process-step-number">1</div>
+              <div class="card-title">Connect</div>
+              <p class="card-sub">
+                Anbindung an Ihren Shop, Produktdaten, Wissensbasis und relevante
+                Richtlinien.
+              </p>
+              <ul class="list">
+                <li>Onboarding-Call &amp; Use-Case-Definition</li>
+                <li>Import von Produkt- &amp; FAQ-Daten</li>
+                <li>Technische Integration des Widgets</li>
+              </ul>
+            </div>
+            <div class="card card-ghost process-step">
+              <div class="process-step-number">2</div>
+              <div class="card-title">Train</div>
+              <p class="card-sub">
+                Feinjustierung mit Ihren Richtlinien, Tone of Voice und Business-Logik.
+              </p>
+              <ul class="list">
+                <li>Guardrails &amp; Antwortlogik definieren</li>
+                <li>Test-Set mit realen Kundenfragen</li>
+                <li>Feedback-Schleifen mit Ihrem Team</li>
+              </ul>
+            </div>
+            <div class="card card-ghost process-step">
+              <div class="process-step-number">3</div>
+              <div class="card-title">Deploy</div>
+              <p class="card-sub">
+                Widget live schalten, KPIs messen und iterativ verbessern.
+              </p>
+              <ul class="list">
+                <li>A/B-Tests &amp; Monitoring</li>
+                <li>Feinjustierung nach Go-Live</li>
+                <li>Optional: weitere Sprachen &amp; Kanäle</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tech & Sicherheit -->
+      <section class="section" id="tech">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <h2 class="section-title">Tech &amp; Sicherheit</h2>
+              <p class="section-sub">
+                Moderne KI-Modelle, klare Rate-Limits, saubere Trennung von Frontend und
+                sensiblen Schlüsseln.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Architektur</div>
+              <p class="card-sub">
+                vTools nutzt eine OpenAI-Anbindung (z. B. GPT-4.1-Mini) über einen
+                Server-Layer, der Ihre API-Keys schützt und das Verhalten des Bots
+                steuert.
+              </p>
+              <div class="pill-row">
+                <span class="pill">Server-seitige API-Calls</span>
+                <span class="pill">Rate-Limiting &amp; Logging</span>
+                <span class="pill">Mehrstufige Fallbacks</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Datenschutz &amp; Compliance</div>
+              <p class="card-sub">
+                DSGVO-Hinweise, Auftragsverarbeitung und Hosting in der EU sind
+                integraler Bestandteil des Setups.
+              </p>
+              <div class="pill-row">
+                <span class="pill">DSGVO-konformer Betrieb</span>
+                <span class="pill">Rollen- &amp; Rechtekonzept</span>
+                <span class="pill">Regelmäßige Reviews</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="helper" style="margin-top: 0.9rem">
+            Hinweis: In dieser statischen Demo-Seite wird keine echte API-Verbindung
+            aufgebaut. In einer produktiven Version wird der OpenAI-Key ausschließlich
+            serverseitig als Umgebungsvariable genutzt – niemals im Browser.
+          </p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section-alt" id="faq">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <h2 class="section-title">Häufige Fragen</h2>
+              <p class="section-sub">
+                Die wichtigsten Fragen zur Einführung von vTools in Ihrem Unternehmen.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Ist vTools für unseren Shop zu „groß“?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                vTools ist für wachsende Shops, D2C-Brands und digitale Produkte gebaut.
+                Wir starten gern mit einem Pilot, der klar messbare Ziele (Tickets,
+                Conversion, Antwortzeiten) definiert.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Wie lange dauert die Integration?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                In der Regel ist das Widget in wenigen Tagen im Testbetrieb. Der
+                produktive Go-Live hängt vor allem von Datenqualität und internen
+                Abstimmungen ab.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Wie funktioniert die Preisgestaltung?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                Aktuell arbeiten wir mit individuellen Paketen auf Basis von Volumen,
+                Use-Cases und Support-Level. Preise erhalten Sie auf Anfrage.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Wie stellen Sie sicher, dass Antworten „on brand“ sind?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                Wir trainieren das System mit Ihren Beispielen, Richtlinien und
+                Formulierungen. Zusätzlich bauen wir Guardrails ein, damit Antworten in
+                Ihrem Ton bleiben und kritische Themen sauber eskaliert werden können.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kontakt -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <h2 class="section-title">Kontakt &amp; Demo</h2>
+              <p class="section-sub">
+                Sie möchten vTools in Aktion sehen oder ein Pilotprojekt besprechen?
+                Schreiben Sie uns – wir melden uns zeitnah zurück.
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="card">
+              <form
+                class="contact-form"
+                onsubmit="handleContactSubmit(event)"
+                autocomplete="on"
+              >
+                <div>
+                  <div class="field-label">Name*</div>
+                  <input
+                    class="field"
+                    type="text"
+                    name="name"
+                    required
+                    placeholder="Ihr Name"
+                  />
+                </div>
+                <div>
+                  <div class="field-label">Unternehmen / Shop</div>
+                  <input
+                    class="field"
+                    type="text"
+                    name="company"
+                    placeholder="Unternehmen oder Marke"
+                  />
+                </div>
+                <div>
+                  <div class="field-label">E-Mail*</div>
+                  <input
+                    class="field"
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="name@unternehmen.de"
+                  />
+                </div>
+                <div>
+                  <div class="field-label">Nachricht*</div>
+                  <textarea
+                    class="field"
+                    name="message"
+                    required
+                    placeholder="Kurze Beschreibung zu Shop, Volumen und Wunsch-Use-Cases."
+                  ></textarea>
+                </div>
+                <div class="helper">
+                  Mit dem Absenden stimmen Sie zu, dass wir Ihre Daten zur Bearbeitung
+                  der Anfrage verwenden.
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Anfrage senden
+                </button>
+              </form>
+            </div>
+
+            <div class="card card-ghost">
+              <div class="card-title">Direkter Kontakt</div>
+              <p class="card-sub">
+                Gründer/Ansprechpartner:
+                <br />
+                <strong>Patrick Schneider</strong>
+              </p>
+              <p class="card-sub" style="margin-top: 0.6rem">
+                E-Mail:
+                <a href="mailto:patrick.schnei@icloud.com">
+                  patrick.schnei@icloud.com
+                </a>
+                <br />
+                Tel.: <a href="tel:+49152058231121">+49&nbsp;1520&nbsp;58231121</a>
+              </p>
+              <p class="card-sub" style="margin-top: 0.6rem">
+                Standort: Deutschland
+                <br />
+                Fokus: E-Commerce &amp; D2C-Shops mit hoher Service-Last.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-inner">
+        <div>© <span id="year"></span> vTools. Alle Rechte vorbehalten.</div>
+        <div class="footer-links">
+          <a href="#impressum" onclick="alert('Impressum: Platzhalter für Schulprojekt.')"
+            >Impressum</a
+          >
+          <a
+            href="#datenschutz"
+            onclick="alert('Datenschutz: Platzhalter-Text für Schulprojekt.')"
+            >Datenschutz</a
+          >
+          <a href="mailto:patrick.schnei@icloud.com">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cookie-Banner-->
+    <div id="cookie-banner" class="cookie-banner">
+      <div>
+        Wir verwenden auf dieser Demo-Seite nur technisch notwendige Cookies. Für das
+        Schul-/Projekt-Setup findet keine Tracking-Analyse statt.
+      </div>
+      <button class="btn btn-primary" onclick="acceptCookies()">OK</button>
+    </div>
+
+    <!-- Chat Demo -->
+    <button class="chat-button" id="chat-toggle" onclick="toggleChat()">
+      <span>✦</span> vTools Chat
+    </button>
+
+    <div class="chat-window" id="chat-window">
+      <div class="chat-window-header">
+        <div>
+          <div class="chat-title">vTools Demo-Chat</div>
+          <div class="chat-sub">Demo ohne echte API-Anbindung</div>
+        </div>
+        <button class="chat-close" onclick="toggleChat()">×</button>
+      </div>
+      <div class="chat-body" id="chat-body">
+        <div class="chat-message bot">
+          Hallo! Ich bin die vTools-Demo. Stelle mir eine Frage zu KI-Chatbots im
+          E-Commerce – ich zeige dir, wie ein Flow aussehen könnte.
+        </div>
+      </div>
+      <div class="chat-footer">
+        <input
+          id="chat-input"
+          class="chat-input"
+          type="text"
+          placeholder="Frag mich etwas zu vTools..."
+          onkeydown="if(event.key==='Enter'){sendChatMessage();}"
+        />
+        <button class="chat-send" onclick="sendChatMessage()">Senden</button>
+      </div>
+      <div class="chat-helper">
+        Hinweis: In dieser statischen Version simulieren wir Antworten. In Produktion
+        läuft alles über einen sicheren Server mit OpenAI-Anbindung.
+      </div>
+    </div>
+
+    <script>
+      // Jahr im Footer
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Scroll-Helper
+      function scrollToContact() {
+        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      }
+      function scrollToChat() {
+        const toggle = document.getElementById("chat-toggle");
+        if (toggle) {
+          toggleChat();
+        }
+        setTimeout(() => {
+          window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+        }, 150);
+      }
+
+      // Cookie-Banner
+      function acceptCookies() {
+        const el = document.getElementById("cookie-banner");
+        if (el) el.classList.add("cookie-hidden");
+      }
+
+      // FAQ
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          const isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
+          if (!isOpen) item.classList.add("open");
+        });
+      });
+
+      // Kontakt-Formular (Demo)
+      function handleContactSubmit(e) {
+        e.preventDefault();
+        alert(
+          "Danke für Ihre Anfrage! In dieser Demo wird die Nachricht nicht versendet – im Live-Betrieb würde sie an das vTools-Team gehen."
+        );
+        e.target.reset();
+      }
+
+      // Chat-Demo
+      function toggleChat() {
+        const win = document.getElementById("chat-window");
+        if (!win) return;
+        if (win.style.display === "flex") {
+          win.style.display = "none";
+        } else {
+          win.style.display = "flex";
+        }
+      }
+
+      function sendChatMessage() {
+        const input = document.getElementById("chat-input");
+        const body = document.getElementById("chat-body");
+        if (!input || !body) return;
+        const text = input.value.trim();
+        if (!text) return;
+
+        // User Nachricht
+        const userMsg = document.createElement("div");
+        userMsg.className = "chat-message user";
+        userMsg.textContent = text;
+        body.appendChild(userMsg);
+        input.value = "";
+
+        // Scroll
+        body.scrollTop = body.scrollHeight;
+
+        // Demo-Antwort
+        setTimeout(() => {
+          const botMsg = document.createElement("div");
+          botMsg.className = "chat-message bot";
+          botMsg.textContent =
+            "Demo-Antwort: In einer echten vTools-Integration würde hier ein KI-gestützter, auf Ihren Shop trainierter Chatbot antworten. Für das Schulprojekt genügt diese Simulation.";
+          body.appendChild(botMsg);
+          body.scrollTop = body.scrollHeight;
+        }, 500);
+      }
+
+      /*
+       * WICHTIG:
+       * Wenn du später WIRKLICH OpenAI anbinden willst,
+       * brauchst du einen Backend-Endpoint (z. B. /api/chat),
+       * der den API-Key aus einer SERVER-Umgebungsvariable liest.
+       * Der Key darf NIEMALS direkt in diesem HTML/JS stehen
+       * oder auf GitHub committet werden.
+       */
+    </script>
+  </body>
+</html>
